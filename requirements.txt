@@ -1,0 +1,6 @@
+fastapi==0.141.1
+psycopg==3.3.4
+python-dotenv==1.2.3
+SQLAlchemy==2.0.52
+streamlit==1.62.0
+uvicorn==0.52.4
