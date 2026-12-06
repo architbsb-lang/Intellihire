@@ -1,6 +1,12 @@
 # Environment variables
 .env
 .env.*
+!.env.example
+
+# Streamlit and other local secret stores
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+secrets.toml
 
 # Python
 __pycache__/
@@ -8,24 +14,111 @@ __pycache__/
 *.pyo
 *.pyd
 .venv/
+.venv-*/
 venv/
 ENV/
+env/
+.conda/
+conda-env/
+.python-version.local
+
+# Python test, type-check, and coverage output
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# Local databases, backups, and database exports
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.dump
+*.backup
+*.bak
+*.sql
+*.sql.gz
+*.dump.gz
+*.pgdump
+
+# Local model downloads and generated weights
+.cache/
+**/.cache/
+models/
+model_cache/
+model-cache/
+whisper-models/
+**/whisper-models/
+*.safetensors
+*.pt
+*.ckpt
+*.pth
+*.onnx
+*.gguf
+*.bin
+*.model
 
 # Node
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.npm/
+.vite/
+coverage/
 
 # Build files
 dist/
 build/
+out/
+.next/
 
 # macOS
 .DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# Editor and operating-system temporary files
+.idea/
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
 
 # VS Code
 .vscode/
 
 # Logs
 *.log
+logs/
+
+# Candidate resume uploads (private user data)
+uploads/
+backend/uploads/
+
+# Local archives and source bundles
+IntelliHire_Source.zip
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.zst
+
+# Exploratory scripts that query/print real local candidate records.
+# Maintained automated tests live under tests/.
+backend/app/test_*.py

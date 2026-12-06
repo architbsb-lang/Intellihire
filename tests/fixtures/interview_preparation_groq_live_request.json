@@ -1,0 +1,56 @@
+{
+  "fixture_note": "Credential-free replay fixture for the successful Stage 5E.10E synthetic request. Evidence is fictional demonstration content only.",
+  "transport": {
+    "method": "POST",
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "client": "requests.post(json=payload)",
+    "timeout_seconds": 30,
+    "allow_redirects": false
+  },
+  "payload": {
+    "model": "openai/gpt-oss-20b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "reasoning_effort": "low",
+    "response_format": {
+      "type": "json_object"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Generate useful interview practice questions using only the supplied synthetic resume and job evidence. Return one valid JSON object and no other text: {\"questions\":[{\"question\":\"...\",\"category\":\"technical|conceptual|practical_problem_solving|project_based|resume_specific|behavioral_professional\",\"difficulty\":\"foundational|intermediate|advanced\",\"why_relevant\":\"...\",\"answer_guidance\":\"...\",\"source_ids\":[\"P0001\"]}]}. Each question must contain exactly these six properties, with non-empty strings for question, why_relevant, answer_guidance, supported category and difficulty, and a non-empty source_ids array containing only exact supplied IDs. Return 1 to 4 distinct job-relevant questions; use only categories supported by evidence. Cite evidence for each question. Do not claim undocumented qualifications, project, production, or professional experience. Do not encourage fabrication. If relevant experience is absent, ask about conceptual understanding or a proposed approach, and explicitly frame scenarios as hypothetical. Keep behavioral questions job-relevant. Do not infer personal or protected traits."
+      },
+      {
+        "role": "user",
+        "content": "{\"evidence\":[{\"source_id\":\"P0001\",\"source_type\":\"resume\",\"section\":\"Extracted resume text\",\"excerpt\":\"No real person or real employer is represented\"},{\"source_id\":\"P0002\",\"source_type\":\"resume\",\"section\":\"Extracted resume text\",\"excerpt\":\"Synthetic demonstration document\"},{\"source_id\":\"P0003\",\"source_type\":\"resume\",\"section\":\"Extracted resume text\",\"excerpt\":\"Synthetic candidate with practical experience building small machine learning services and data pipelines.\"},{\"source_id\":\"P0008\",\"source_type\":\"job_description\",\"section\":\"Job title\",\"excerpt\":\"Synthetic Machine Learning Engineer\"},{\"source_id\":\"P0009\",\"source_type\":\"job_description\",\"section\":\"Current job description\",\"excerpt\":\"SYNTHETIC DEMONSTRATION JOB. This fictional role evaluates Python, SQL, machine learning model evaluation, feature engineering, and API integration. Responsibilities: build a toy classification prototype, document cross-validation results, validate input data, and expose a demonstration endpoint with FastAPI and PostgreSQL. Education: fictional computer science or data science coursework. No real company or hiring role is represented.\"},{\"source_id\":\"P0004\",\"source_type\":\"resume\",\"section\":\"Extracted resume text\",\"excerpt\":\"Python, SQL, scikit-learn, FastAPI, PostgreSQL, model evaluation, feature engineering, data validation.\"}]}"
+      }
+    ]
+  },
+  "observed_result": {
+    "provider_http_status": 200,
+    "finish_reason": "stop",
+    "prompt_tokens": 582,
+    "completion_tokens": 525,
+    "reasoning_tokens": 15,
+    "total_tokens": 1107,
+    "generated_question_count": 4,
+    "local_structural_and_citation_validation": "passed",
+    "latency_seconds": 0.966,
+    "status": 200,
+    "transmitted_body_bytes": 2807,
+    "system_chars": 1116,
+    "user_chars": 1334,
+    "payload_fields": [
+      "max_completion_tokens",
+      "messages",
+      "model",
+      "reasoning_effort",
+      "response_format",
+      "temperature"
+    ],
+    "validated_question_count": 4,
+    "schema_citations_pydantic": "passed",
+    "successful_replay_date": "2026-11-29",
+    "raw_provider_output": "not retained"
+  }
+}
